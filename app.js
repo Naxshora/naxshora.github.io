@@ -6,9 +6,10 @@ const rememberedLanguage=readLocal("language");
 let language=Object.hasOwn(languages,rememberedLanguage) ? rememberedLanguage : "en";
 
 const $=selector=>document.querySelector(selector);
-const local=value=>value[languages[language]];
-const t=key=>local(copy[key]||[key,key,key]);
-const nameOf=motif=>motif[language];
+const local=value=>typeof value==="string" ? value : [value?.[languages[language]],value?.[0]]
+  .find(text=>typeof text==="string"&&text.trim())??"";
+const t=(key,fallback="")=>(Object.hasOwn(copy,key)&&local(copy[key]))||fallback;
+const nameOf=motif=>motif[language]||motif.en||motif.az;
 let announceTimer;
 function announce(key) {
   clearTimeout(announceTimer);
@@ -100,7 +101,7 @@ function setupPhotos() {
   }));
 }
 function refList(refs) {
-  return `<ul class="source-list">${refs.map(({name,url})=>`<li><a href="${url}" target="_blank" rel="noopener noreferrer">${name}</a></li>`).join("")}</ul>`;
+  return `<ul class="source-list">${refs.map(({name,url,page})=>`<li><a href="${url}" target="_blank" rel="noopener noreferrer">${local(name)}${page?` · ${page}`:""}</a></li>`).join("")}</ul>`;
 }
 function renderLessons() {
   $("#articles").innerHTML=lessons.map(lesson=>`<article class="article"><h2>${local(lesson.title)}</h2>
@@ -148,7 +149,7 @@ catalogue.addEventListener("click",event=>{
   const item=motifs.get(button.dataset.detail);
   if(!item) return;
   const content=document.createElement("div");
-  const citation={...references.book,name:`${references.book.name} · ${item.referencePage}`,url:`${references.book.url}#page=${item.referencePage.split("–")[0]}`};
+  const citation={...references.book,page:item.referencePage,url:`${references.book.url}#page=${item.referencePage.split("–")[0]}`};
   content.innerHTML=`<div class="dialog-art">${motifPreview(item)}</div><p class="small">${t("drawing")}</p>
     <p><strong>${t("history")}</strong><br>${local(item.history)}</p>
     <p><strong>${t("meaning")}</strong><br>${local(item.meaning)}</p>
@@ -161,6 +162,10 @@ catalogue.addEventListener("click",event=>{
 const pages=["home","design","batik","patterns","learn","about"];
 const subsections=["partnership","journey","mission"];
 const menu=$("#menu"),nav=$("#nav");
+let titleKey="brandTagline";
+function localizeTitle() {
+  document.title="Naxshora — "+t(titleKey,"Design Your Heritage");
+}
 function closeMenu() {
   nav.classList.remove("open");
   menu.setAttribute("aria-expanded","false");
@@ -176,7 +181,7 @@ document.addEventListener("keydown",event=>{
 window.matchMedia("(max-width: 720px)").addEventListener("change",closeMenu);
 function route(focus=false) {
   const hash=location.hash.slice(1);
-  if(hash==="main") {if(focus) $("#main").focus();return;}
+  if(hash==="main") {localizeTitle();if(focus) $("#main").focus();return;}
   const sub=subsections.includes(hash);
   const routeName=sub?"about":pages.includes(hash)?hash:"home";
   for(const page of pages) document.getElementById(page).hidden=page!==routeName;
@@ -184,8 +189,8 @@ function route(focus=false) {
     if(anchor.hash==="#"+routeName) anchor.setAttribute("aria-current","page");
     else anchor.removeAttribute("aria-current");
   }
-  const brandTitle=language==="en"?"Design Your Heritage":t("headline").replace(/\.$/,"");
-  document.title="Naxshora — "+(routeName==="home"?brandTitle:t(sub?hash:routeName));
+  titleKey=routeName==="home"?"brandTagline":hash==="mission"?"missionVision":sub?hash:routeName;
+  localizeTitle();
   if(!focus) return;
   closeMenu();
   const active=document.getElementById(sub?hash:routeName);
@@ -202,9 +207,11 @@ document.addEventListener("click",event=>{
 function changeLanguage() {
   document.documentElement.lang=language;
   $("#language").value=language;
-  for(const node of document.querySelectorAll("[data-i]")) node.textContent=t(node.dataset.i);
-  for(const node of document.querySelectorAll("[data-label]")) node.setAttribute("aria-label",t(node.dataset.label));
-  for(const node of document.querySelectorAll("[data-placeholder]")) node.placeholder=t(node.dataset.placeholder);
+  const description=$('meta[name="description"]');
+  description.content=t("siteDescription",description.content);
+  for(const node of document.querySelectorAll("[data-i]")) node.textContent=t(node.dataset.i,node.textContent);
+  for(const node of document.querySelectorAll("[data-label]")) node.setAttribute("aria-label",t(node.dataset.label,node.getAttribute("aria-label")||""));
+  for(const node of document.querySelectorAll("[data-placeholder]")) node.placeholder=t(node.dataset.placeholder,node.placeholder);
   const current=category.value||"all";
   category.replaceChildren(...groupOptions.map(group=>new Option(t(group),group)));
   category.value=current;
