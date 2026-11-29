@@ -17,3 +17,7 @@ dialog{width:min(92vw,620px);max-height:88vh;overflow:auto;padding:1rem 1.25rem 
 @media(prefers-reduced-motion:no-preference){.button,button,.header nav a{transition:background-color .18s,color .18s}.page:not([hidden]){animation:appear .24s ease-out}@keyframes appear{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .hero-figure img{height:auto}
+.hero h1[data-i="slogan"]{max-width:100%;font-size:clamp(2.8rem,4.9vw,5rem);text-wrap:balance}
+#partnership h3{margin-top:.65rem}
+.mission-section,.impact-pillars{margin-top:1.25rem}
+.impact-pillars h4{margin:0;font:1.35rem/1.2 var(--serif);color:var(--wine-dark)}

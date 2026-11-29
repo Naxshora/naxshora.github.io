@@ -18,22 +18,22 @@ function announce(key) {
 
 const photographs = {
   hero:{id:"basqal-silk",width:1750,height:1313,short:670,position:"48% 50%",
-    title:["Printed silk in a Basqal workshop","Basqal emalatxanasında naxışlı ipək","Шёлк с набивным узором в Баскале"],
+    title:["Basqal workshop, patterned silk by hand","Basqal emalatxanasında əl işi naxışlı ipək","Баскал. Шёлк с узором ручной набивки"],
     alt:["Hands hold ivory silk with gold ornaments beside a hanging red scarf in the workshop.","Əllər emalatxanada asılmış qırmızı yaylığın yanında qızılı naxışlı açıq rəngli ipəyi tutur.","Руки держат светлый шёлк с золотистым узором рядом с красным платком в мастерской."]},
   portrait:{id:"workshop-portrait",width:1750,height:1313,short:670,position:"52% 50%",
-    title:["At the workshop in Basqal","Basqal emalatxanasında","В мастерской в Баскале"],
+    title:["Hasan Habibzada and Usta Abbasali with the patterned silk in Basqal.","Həsən Həbibzadə və Usta Abbasəli Basqalda naxışlı ipəyi göstərirlər.","Гасан Габибзаде и мастер Аббасали показывают шёлк с узором в Баскале."],
     alt:["The founder and the artisan display the patterned silk in the workshop.","Təsisçi və usta emalatxanada naxışlı ipəyi göstərirlər.","Основатель и мастер показывают шёлк с набивным узором."]},
   journey:[
     {id:"basqal-sign",width:1312,height:1750,short:670,position:"50% 37%",
-      title:["Arriving in Basqal","Basqala gəliş","Приезд в Баскал"],alt:["A stone sign reads Basqal above an Azerbaijani flag motif.","Daş nişanda Azərbaycan bayrağı təsvirinin yuxarısında Basqal yazılıb.","На каменном знаке над изображением флага Азербайджана написано Basqal."]},
+      title:["The entrance to Basqal, where Hasan visited a kelaghayi workshop.","Basqalın girişi. Həsən burada kəlağayı emalatxanasına baş çəkib.","Въезд в Баскал, где Гасан посетил мастерскую кялагаи."],alt:["A stone sign reads Basqal above an Azerbaijani flag motif.","Daş nişanda Azərbaycan bayrağı təsvirinin yuxarısında Basqal yazılıb.","На каменном знаке над изображением флага Азербайджана написано Basqal."]},
     {id:"workbench",width:1750,height:1313,short:670,position:"50% 56%",
-      title:["Tools at the workbench","İş masasındakı alətlər","Инструменты на рабочем столе"],alt:["Printing blocks are laid out near folded and hanging silk scarves.","Qəliblər qatlanmış və asılmış ipək yaylıqların yanında düzülüb.","Рядом со сложенными и развешенными шёлковыми платками лежат печатные формы."]},
+      title:["Printing blocks beside finished scarves show how the tools and cloth come together.","Hazır kəlağayıların yanındakı qəliblər naxışın hansı alətlə vurulduğunu göstərir.","Печатные формы рядом с готовыми платками показывают, чем мастер наносит узор."],alt:["Printing blocks are laid out near folded and hanging silk scarves.","Qəliblər qatlanmış və asılmış ipək yaylıqların yanında düzülüb.","Рядом со сложенными и развешенными шёлковыми платками лежат печатные формы."]},
     {id:"stamping-together",width:1750,height:1313,short:670,position:"51% 50%",
-      title:["Learning at the printing table","Naxış masasında öyrənmək","Обучение за печатным столом"],alt:["The artisan and the founder work together over a cloth on the table.","Usta ilə təsisçi masadakı parça üzərində birlikdə işləyirlər.","Мастер и основатель работают вместе над тканью на столе."]},
+      title:["At the printing table, Hasan works alongside Usta Abbasali on the same cloth.","Naxış masasında Həsən və Usta Abbasəli eyni parça üzərində işləyirlər.","За печатным столом Гасан и мастер Аббасали работают над одним полотном."],alt:["The artisan and the founder work together over a cloth on the table.","Usta ilə təsisçi masadakı parça üzərində birlikdə işləyirlər.","Мастер и основатель работают вместе над тканью на столе."]},
     {id:"practising",width:984,height:1750,short:534,position:"50% 58%",
-      title:["Practising the repeat","Naxış təkrarını məşq etmək","Практика повторения узора"],alt:["The founder holds a printing block over a cloth with a repeated edge design.","Təsisçi kənarında təkrar naxış olan parçanın üstündə qəlib tutur.","Основатель держит печатную форму над тканью с повторяющимся узором по краю."]},
+      title:["Hasan practises placing the next impression in a repeating border.","Həsən təkrarlanan haşiyədə növbəti naxışı qəliblə vurmağı məşq edir.","Гасан учится ставить следующий оттиск в повторяющемся узоре каймы."],alt:["The founder holds a printing block over a cloth with a repeated edge design.","Təsisçi kənarında təkrar naxış olan parçanın üstündə qəlib tutur.","Основатель держит печатную форму над тканью с повторяющимся узором по краю."]},
     {id:"printed-silk",width:1750,height:984,short:670,position:"50% 50%",
-      title:["Examining the composition","Kompozisiyaya baxış","Рассматриваем композицию"],alt:["A silk cloth with a large centre motif and a patterned border rests on the table.","Ortası iri naxışlı, kənarı haşiyəli ipək parça masanın üstündədir.","На столе лежит шёлковое полотно с крупным центральным мотивом и узорной каймой."]}
+      title:["The centre and border on a single cloth, a relationship learners can explore in the Design Studio.","Eyni parçada mərkəz və haşiyənin əlaqəsi. Bunu Dizayn studiyasında da araşdırmaq olar.","Центр и кайма на одном полотне. Их сочетание можно исследовать и в студии дизайна."],alt:["A silk cloth with a large centre motif and a patterned border rests on the table.","Ortası iri naxışlı, kənarı haşiyəli ipək parça masanın üstündədir.","На столе лежит шёлковое полотно с крупным центральным мотивом и узорной каймой."]}
   ]
 };
 

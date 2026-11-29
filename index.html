@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#4c1c29">
-  <meta name="description" content="Explore Azerbaijan’s kelaghayi tradition, design a silk scarf, and experiment with wax resist in two free digital studios.">
+  <meta name="description" content="Naxshora is an independent, youth-led nonprofit connecting Azerbaijani kelaghayi and batik with cultural education and digital creativity.">
   <title>Naxshora — Design Your Heritage</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
@@ -35,8 +35,8 @@
         <div class="shell hero-grid">
           <div class="hero-copy">
             <p class="eyebrow" data-i="heritage">Azerbaijani textile heritage</p>
-            <h1 tabindex="-1" data-i="headline">Design your heritage.</h1>
-            <p class="lede" data-i="intro">Explore the living craft of Azerbaijani silk. Compose a kelaghayi, experiment with wax resist, and discover the stories behind the patterns.</p>
+            <h1 tabindex="-1" data-i="slogan">Preserving the Past. Empowering the Next Generation.</h1>
+            <p class="lede" data-i="intro">Naxshora is an independent, youth-led nonprofit initiative. Explore Azerbaijani kelaghayi and the art of batik through free digital studios and cultural guides.</p>
             <div class="actions"><a class="button primary" href="#design" data-i="startDesign">Design a kelaghayi</a><a class="button outline" href="#patterns" data-i="browse">Explore patterns</a></div>
           </div>
           <figure class="hero-figure" id="hero-figure"></figure>
@@ -75,9 +75,32 @@
     <section id="about" class="page shell section" hidden>
       <header class="page-intro"><p class="eyebrow">Naxshora</p><h1 tabindex="-1" data-i="about">About</h1><p data-i="aboutIntro"></p></header>
       <nav class="about-nav" data-label="aboutNav"><a href="#partnership" data-i="partnership">Artisan Partnership</a><a href="#journey" data-i="journey">Our Journey</a><a href="#mission" data-i="mission">Our Mission</a></nav>
-      <article class="story" id="partnership"><div><p class="eyebrow">Basqal · Azərbaycan</p><h2 tabindex="-1" data-i="partnership">Artisan Partnership</h2><p data-i="partnerText"></p><p data-i="partnerFocus"></p></div><div id="partner-image"></div></article>
+      <article class="story mission" aria-labelledby="founder-heading">
+        <div><p class="eyebrow" data-i="founder">Founder</p><h2 id="founder-heading" data-i="founderName">Hasan Habibzada</h2><p data-i="founderText"></p><p data-i="founderVision"></p></div>
+      </article>
+      <article class="story" id="partnership"><div><p class="eyebrow">Basqal · Azərbaycan</p><h2 tabindex="-1" data-i="partnership">Artisan Partnership</h2><h3 data-i="artisanName">Usta Abbasali</h3><p data-i="partnerText"></p><p data-i="partnerFocus"></p></div><div id="partner-image"></div></article>
       <article class="story journey" id="journey"><div><h2 tabindex="-1" data-i="journey">Our Journey</h2><p data-i="journeyText"></p></div><div id="gallery" class="gallery"></div></article>
-      <article class="story mission" id="mission"><div><h2 tabindex="-1" data-i="mission">Our Mission</h2><p data-i="missionText"></p><a class="button primary" href="#design" data-i="startDesign">Design a kelaghayi</a></div></article>
+      <article class="story mission" id="mission">
+        <div>
+          <h2 tabindex="-1" data-i="missionVision">Our Mission &amp; Vision</h2>
+          <p data-i="missionText"></p><p data-i="visionText"></p>
+        </div>
+        <section class="mission-section" aria-labelledby="why-heading">
+          <h3 id="why-heading" data-i="why">Why It Matters</h3><p data-i="whyText"></p>
+        </section>
+        <section class="mission-section" aria-labelledby="impact-heading">
+          <h3 id="impact-heading" data-i="impact">Our Impact</h3><p data-i="impactToday"></p><p data-i="impactAim"></p>
+          <div class="articles impact-pillars">
+            <article class="article"><h4 data-i="impactPreserve"></h4><p data-i="impactPreserveText"></p></article>
+            <article class="article"><h4 data-i="impactAccess"></h4><p data-i="impactAccessText"></p></article>
+            <article class="article"><h4 data-i="impactYouth"></h4><p data-i="impactYouthText"></p></article>
+            <article class="article"><h4 data-i="impactDigital"></h4><p data-i="impactDigitalText"></p></article>
+            <article class="article"><h4 data-i="impactGenerations"></h4><p data-i="impactGenerationsText"></p></article>
+            <article class="article"><h4 data-i="impactGlobal"></h4><p data-i="impactGlobalText"></p></article>
+          </div>
+        </section>
+        <a class="button primary" href="#design" data-i="startDesign">Design a kelaghayi</a>
+      </article>
     </section>
   </main>
   <footer class="footer"><div class="shell footer-inner"><a class="brand" href="#home"><img src="./assets/mark.svg" alt="" width="34" height="34"><span>Naxshora</span></a><p data-i="footer">Free creative tools for a living textile heritage.</p><div><a href="#mission" data-i="mission">Our Mission</a><a href="#learn" data-i="sources">Sources</a></div></div></footer>
