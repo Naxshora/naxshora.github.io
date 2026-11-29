@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4c1c29">
+  <meta name="description" content="Explore Azerbaijan’s kelaghayi tradition, design a silk scarf, and experiment with wax resist in two free digital studios.">
+  <title>Naxshora — Design Your Heritage</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./content.js"></script>
+  <script defer src="./ornaments.js"></script>
+  <script defer src="./studio.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i="skip">Skip to content</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="#home"><img src="./assets/mark.svg" alt="" width="38" height="38"><span>Naxshora</span></a>
+      <button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="nav" data-i="menu">Menu</button>
+      <nav id="nav" data-label="navigation">
+        <a href="#design" data-i="design">Design Studio</a>
+        <a href="#batik" data-i="batik">Batik Studio</a>
+        <a href="#patterns" data-i="patterns">Pattern Library</a>
+        <a href="#learn" data-i="learn">Learn</a>
+        <a href="#about" data-i="about">About</a>
+      </nav>
+      <label class="language"><span class="sr" data-i="language">Language</span><select id="language"><option value="az" lang="az">AZ</option><option value="en" lang="en" selected>EN</option><option value="ru" lang="ru">RU</option></select></label>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="home" class="page">
+      <div class="hero">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow" data-i="heritage">Azerbaijani textile heritage</p>
+            <h1 tabindex="-1" data-i="headline">Design your heritage.</h1>
+            <p class="lede" data-i="intro">Explore the living craft of Azerbaijani silk. Compose a kelaghayi, experiment with wax resist, and discover the stories behind the patterns.</p>
+            <div class="actions"><a class="button primary" href="#design" data-i="startDesign">Design a kelaghayi</a><a class="button outline" href="#patterns" data-i="browse">Explore patterns</a></div>
+          </div>
+          <figure class="hero-figure" id="hero-figure"></figure>
+        </div>
+      </div>
+      <div class="shell studio-home section">
+        <div class="section-title"><p class="eyebrow" data-i="make">Make something</p><h2 data-i="choose">Choose your studio</h2></div>
+        <div class="duet">
+          <article class="workshop"><div class="card-art design-art" id="design-art" aria-hidden="true"></div><div class="card-copy"><h3 data-i="design">Design Studio</h3><p data-i="designIntro">Build a square silk composition with ornaments, repeats, borders and colour.</p><a href="#design" class="text-link" data-i="startDesign">Design a kelaghayi</a></div></article>
+          <article class="workshop"><div class="card-art batik-art" id="batik-art" aria-hidden="true"></div><div class="card-copy"><h3 data-i="batik">Batik Studio</h3><p data-i="batikIntro">Draw on a digital cloth, reserve areas with wax and watch the next dye layer settle around them.</p><a href="#batik" class="text-link" data-i="startBatik">Start painting</a></div></article>
+        </div>
+      </div>
+      <section class="heritage-band"><div class="shell band-inner"><div><p class="eyebrow" data-i="learnK">Learn about kelaghayi</p><h2 data-i="living">A living craft</h2><p data-i="livingText">In Basqal and Şəki, the making and wearing of kelaghayi carry knowledge from one generation to the next.</p></div><a class="button pale" href="#learn" data-i="read">Read the guide</a></div></section>
+    </section>
+    <section id="design" class="page shell section" hidden>
+      <header class="page-intro"><p class="eyebrow" data-i="kelaghayi">Kelaghayi</p><h1 tabindex="-1" data-i="design">Design Studio</h1><p data-i="designIntro"></p></header>
+      <div id="design-editor"></div>
+    </section>
+    <section id="batik" class="page shell section" hidden>
+      <header class="page-intro"><p class="eyebrow" data-i="resist">Wax-resist painting</p><h1 tabindex="-1" data-i="batik">Batik Studio</h1><p data-i="batikIntro"></p></header>
+      <div id="batik-editor"></div>
+    </section>
+    <section id="patterns" class="page shell section" hidden>
+      <header class="page-intro"><p class="eyebrow" data-i="kelaghayi">Kelaghayi</p><h1 tabindex="-1" data-i="patterns">Pattern Library</h1><p data-i="libraryIntro"></p></header>
+      <div class="filters">
+        <label><span data-i="search">Search motifs</span><input id="search" type="search" data-placeholder="searchHint" autocomplete="off"></label>
+        <label><span data-i="family">Motif family</span><select id="category"></select></label>
+      </div>
+      <p id="count" class="small" aria-live="polite"></p>
+      <div id="catalogue" class="catalogue"></div>
+    </section>
+    <section id="learn" class="page shell section" hidden>
+      <header class="page-intro"><p class="eyebrow" data-i="heritage">Azerbaijani textile heritage</p><h1 tabindex="-1" data-i="learn">Learn</h1><p data-i="learnIntro"></p></header>
+      <div id="articles" class="articles"></div>
+    </section>
+    <section id="about" class="page shell section" hidden>
+      <header class="page-intro"><p class="eyebrow">Naxshora</p><h1 tabindex="-1" data-i="about">About</h1><p data-i="aboutIntro"></p></header>
+      <nav class="about-nav" data-label="aboutNav"><a href="#partnership" data-i="partnership">Artisan Partnership</a><a href="#journey" data-i="journey">Our Journey</a><a href="#mission" data-i="mission">Our Mission</a></nav>
+      <article class="story" id="partnership"><div><p class="eyebrow">Basqal · Azərbaycan</p><h2 tabindex="-1" data-i="partnership">Artisan Partnership</h2><p data-i="partnerText"></p><p data-i="partnerFocus"></p></div><div id="partner-image"></div></article>
+      <article class="story journey" id="journey"><div><h2 tabindex="-1" data-i="journey">Our Journey</h2><p data-i="journeyText"></p></div><div id="gallery" class="gallery"></div></article>
+      <article class="story mission" id="mission"><div><h2 tabindex="-1" data-i="mission">Our Mission</h2><p data-i="missionText"></p><a class="button primary" href="#design" data-i="startDesign">Design a kelaghayi</a></div></article>
+    </section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><a class="brand" href="#home"><img src="./assets/mark.svg" alt="" width="34" height="34"><span>Naxshora</span></a><p data-i="footer">Free creative tools for a living textile heritage.</p><div><a href="#mission" data-i="mission">Our Mission</a><a href="#learn" data-i="sources">Sources</a></div></div></footer>
+  <dialog id="details" aria-labelledby="dialog-title"><div class="dialog-top"><h2 id="dialog-title"></h2><form method="dialog"><button type="submit" class="icon-button" data-label="close">×</button></form></div><div id="dialog-body"></div></dialog>
+  <div id="announcement" class="sr" role="status" aria-live="polite"></div>
+  <noscript><p class="shell" lang="en">Enable JavaScript to use the studios, pattern library and language selector.</p></noscript>
+</body>
+</html>
